@@ -1,5 +1,5 @@
 import { normalizeActivity } from './normalizers/normalizeActivity.js'
-import { normalizeAverageSessions } from './normalizers/normalizeAverageSessions.js'
+import { normalizeSessions } from './normalizers/normalizeSessions.js'
 import { normalizePerformance } from './normalizers/normalizePerformance.js'
 import { normalizeScore } from './normalizers/normalizeScore.js'
 
@@ -39,7 +39,7 @@ export async function getUserActivity(id) {
  */
 export async function getUserAverageSessions(id) {
   const { data } = await apiFetch(`/${id}/average-sessions`)
-  return normalizeAverageSessions(data)
+  return normalizeSessions(data)
 }
 
 /**
